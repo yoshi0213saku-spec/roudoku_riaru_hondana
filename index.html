@@ -107,6 +107,7 @@
   .spine[data-book^="wari"] .sp-title small{font-size:.6em;padding-top:.8em}  /* 谷の割付状：副題が長いので少し小さく */
   .spine[data-book="manabi"] .sp-title small{font-size:.54em;padding-top:.8em}  /* 谷の学び舎：副題がさらに長いので小さく */
   .spine[data-book="michi"] .sp-title small{font-size:.46em;padding-top:.6em}  /* 谷の道しるべ：副題が長いので小さく */
+  .spine[data-book="tatsu"] .sp-title small{font-size:.46em;padding-top:.6em}  /* 谷を発つ日：副題が長いので小さく */
   .spine[data-book="michi"] .sp-title{text-shadow:0 1px 2px rgba(0,0,0,.75)}
   /* 本立て */
   .bookend{flex:none;width:calc(14px * var(--k));height:calc(130px * var(--k));border-radius:2px 2px 0 0;
@@ -525,6 +526,11 @@ const BOOKS = [
     meta:"甲州から谷へ ― 街道ものがたり　「はじめに」と全五話", c:"#5f7086", g:"#fbf1dc", w:52, h:244,
     desc:"江戸のころ、甲州から佐久へ荷を運んだ佐久往還。その街道から南相木の谷へ分かれる道に、一本の石の道しるべが立っていました。馬方、石工、峠の茶屋の女主人、薬売り。道しるべの前を行き来した人びとの、史実をもとにした創作の物語です。",
     stories:[["第一話","鈴の音"],["第二話","石に刻む"],["第三話","峠の茶屋"],["第四話","背負い荷"],["第五話","道はつづく"]] },
+  { id:"tatsu", sr:"tani", repo:"roudoku_taniwo_tatsuhi", title:"谷を発つ日", spine:["谷を発つ日","谷から甲州へ街道ものがたり"],
+    imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_taniwo_tatsuhi/images/cover_1.png",
+    meta:"谷から甲州へ ― 街道ものがたり　「はじめに」と全五話", c:"#8a5a3a", g:"#fbecd2", w:52, h:244,
+    desc:"天保七年の夏、飢饉に苦しむ南相木の谷から、ひとりの若者が村の品を背負って甲州へ向かいます。「甲州へ行けば、米がある」。けれども、たどり着いた韮崎の宿は、一揆に荒らされたあとでした。『谷の道しるべ』と同じ佐久往還を谷から甲州へたどる、史実をもとにした創作の物語です。",
+    stories:[["第一話","谷の寄合"],["第二話","大深山のうわさ"],["第三話","三軒屋の粥"],["第四話","峠の向こう"],["第五話","韮崎のひと袋"]] },
 ];
 const KAN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 /* シリーズ（棚の段と番号はシリーズごと） */
