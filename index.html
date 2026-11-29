@@ -27,6 +27,7 @@
   @media (min-width:600px){:root{--k:1.25}}
   @media (min-width:900px){:root{--k:1.45}}
   *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html,body{margin:0;background:var(--wall);color:var(--cream);font-family:var(--gothic);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
   body{min-height:100vh;padding-bottom:40px;
     background:
@@ -93,6 +94,8 @@
     border-top:1px solid var(--g);border-bottom:1px solid var(--g);opacity:.9}
   .sp-band.b{margin-top:auto;margin-bottom:calc(10px * var(--k));flex:none}
   .sp-band.b:has(+ .sp-vol){margin-bottom:0}
+  .sp-band.b:has(+ .sp-num){margin-bottom:0}
+  .sp-num{font-size:calc(14px * var(--k));letter-spacing:0;padding:calc(4px * var(--k)) 0 calc(8px * var(--k))}  /* 背表紙の下の巻数（シリーズごとに一から） */
   .sp-vol{font-size:calc(11.5px * var(--k));letter-spacing:.08em}
   .sp-no,.sp-band{flex:none}
   .sp-art{flex:none;width:78%;aspect-ratio:1/.8;margin-top:calc(7px * var(--k));border:1.5px solid var(--g);border-radius:2px;overflow:hidden;
@@ -121,6 +124,10 @@
   @media (max-width:520px){.soon{display:none}.row .doll{margin:0 calc(14px * var(--k))}}
 
   /* シリーズ名の札（各段の左上） */
+  /* 谷シリーズ：副題を題名の左横に並べる（下の線や番号にかからないように） */
+  .spine.sub-side .sp-title{flex-direction:column;align-items:flex-start;gap:calc(5px * var(--k))}
+  .spine.sub-side .sp-title small{font-size:.6em !important;padding-top:2.4em !important;letter-spacing:.08em}
+  .bay:has(.sr-plate){padding-top:calc(36px * var(--k))}  /* 札と背表紙が重ならないように */
   .bay .sr-plate{position:absolute;left:clamp(8px,3vw,28px);top:5px;z-index:2}
   .bay .sr-plate span{display:inline-block;font-family:var(--mincho);font-weight:700;font-size:calc(11px * var(--k));letter-spacing:.2em;color:#f3e2c2;
     padding:2px 10px;border-radius:3px;background:linear-gradient(180deg,#8c5a2b,#6a411c);box-shadow:inset 0 1px 0 rgba(255,222,175,.35),0 1px 2px rgba(0,0,0,.6)}
@@ -573,10 +580,10 @@ const VASE = `<svg class="decor-svg" viewBox="0 0 90 150" aria-hidden="true">
 </svg>`;
 function spineHtml(b, i) {
   const t = b.spine.length > 1 ? `${esc(b.spine[0])}<small>${esc(b.spine[1])}</small>` : esc(b.spine[0]);
-  return `<button class="spine" data-book="${b.id}" style="--c:${b.c};--g:${b.g};--w:${b.w};--h:${b.h}" aria-label="${label(b)}　${esc(b.title)}を取り出す">
+  return `<button class="spine${b.sr === "tani" ? " sub-side" : ""}" data-book="${b.id}" style="--c:${b.c};--g:${b.g};--w:${b.w};--h:${b.h}" aria-label="${label(b)}　${esc(b.title)}を取り出す">
     <span class="sp-band"></span>
     <span class="sp-title">${t}</span>
-    <span class="sp-band b"></span>${b.vol ? `<span class="sp-no sp-vol">${esc(b.vol)}</span>` : ""}</button>`;
+    <span class="sp-band b"></span>${b.vol ? `<span class="sp-no sp-vol">${esc(b.vol)}</span>` : ""}${b.sr ? `<span class="sp-no sp-num">${KAN[noInSeries(b)]}</span>` : ""}</button>`;
 }
 function renderShelf() {
   const w = window.innerWidth;
