@@ -515,6 +515,11 @@ const BOOKS = [
     meta:"常源寺ものがたり　「はじめに」と全三話", c:"#5b5172", g:"#f2d2a6", w:54, h:244,
     desc:"南相木の谷にある常源寺。その再建記念誌『名刹 常源寺』をもとにした創作です。鐘の音、赤子の産声、鈴の音。戦国の谷にひびいた三つの音の物語。",
     stories:[["第一話","鐘の音が消えるまで"],["第二話","卯月八日の子"],["第三話","鈴の音"]] },
+  { id:"ichibee", sr:"jou", repo:"roudoku_ichibee_no_tani", title:"市兵衛の谷", spine:["市兵衛の谷","常源寺ものがたり"],
+    imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_ichibee_no_tani/images/ichibee_no_tani.png",
+    meta:"常源寺ものがたり　「はじめに」と全五話", c:"#3e5a52", g:"#f3e6c8", w:54, h:244,
+    desc:"常源寺を開いた戦国の武将、相木市兵衛。大井氏に仕え、武田に従う道を選び、谷に寺を建てた市兵衛の生涯を、残された記録や言い伝えをもとにたどる五つの物語。",
+    stories:[["第一話","大井の家の宿老"],["第二話","甲斐の風"],["第三話","甲府への道"],["第四話","谷に寺を"],["第五話","後の世の人へ"]] },
   { id:"roudoku", sr:"furu", repo:"roudoku_harunotanbomiti", title:"ふるさと朗読帖", spine:["ふるさと朗読帖"],
     meta:"「はじめに」と全十篇", c:"#3f546d", g:"#f1e2b8", w:52, h:244,
     desc:"山あいの村の四季を、子どものころの「わたし」の思い出として描いた十篇。田んぼ道、蛍の夜、夏祭り、初雪の朝。だれの心にもある、なつかしい風景です。",
@@ -553,7 +558,7 @@ const epUrlOf = (b, ep) => {
   return urlOf(b) + "#ep" + ep;
 };
 const getBook = id => BOOKS.find(b => b.id === id);
-const imgArt = b => `<img src="${b.imgUrl}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`;
+const imgArt = b => `<img src="${b.imgUrl}" onerror="if(!this.dataset.f&&this.src.indexOf('/images/')>0){this.dataset.f=1;this.src=this.src.replace('/images/','/')}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`;
 const art = (id, cls) => (getBook(id) && getBook(id).imgUrl) ? imgArt(getBook(id)) : `<svg ${cls ? `class="${cls}"` : ""} viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cv-${id}"/></svg>`;
 
 /* ---------- 木目 ---------- */
@@ -655,7 +660,7 @@ try {
   }
 } catch (e) {}
 
-const RB = new Set(["roudoku","rekishi","hitobito","tane","kotoba","kane","tani1","tani2","tani3","wari","manabi","michi"]);  // 右綴じにする本（いまは全冊）
+const RB = new Set(["roudoku","rekishi","hitobito","tane","kotoba","kane","ichibee","tani1","tani2","tani3","wari","manabi","michi"]);  // 右綴じにする本（いまは全冊）
 function showBook(b) {
   const i = BOOKS.indexOf(b);
   const t = b.spine.length > 1 ? `${esc(b.spine[0])}<small>${esc(b.spine[1])}</small>` : esc(b.title);
