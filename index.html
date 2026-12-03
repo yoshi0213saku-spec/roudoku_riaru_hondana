@@ -616,10 +616,10 @@ function renderShelf() {
     cur.push(spineHtml(b, i)); used += need;
   });
   if (cur.length) rows.push(cur);
-  const bay = (html, last, lab) => `<div class="bay">${lab ? `<div class="sr-plate"><span>${esc(lab)}</span></div>` : ""}<div class="row">${html}</div></div><div class="board${last ? " last" : ""}"></div>`;
+  const bay = (html, last, lab, sr) => `<div class="bay"${sr ? ` id="sr-${sr}"` : ""}>${lab ? `<div class="sr-plate"><span>${esc(lab)}</span></div>` : ""}<div class="row">${html}</div></div><div class="board${last ? " last" : ""}"></div>`;
   let html = rows.map((r, i) => {
     const nextSame = rows[i + 1] && !rows[i + 1].sr;          // 次の段も同じシリーズの続き
-    return bay(r.join("") + (!nextSame ? `<span class="bookend"></span>` : ""), false, r.sr ? SER_NAME[r.sr] : "");
+    return bay(r.join("") + (!nextSame ? `<span class="bookend"></span>` : ""), false, r.sr ? SER_NAME[r.sr] : "", r.sr);
   }).join("");
   // いちばん下の段：横に積んだ本と花びん
   const stack = `<span class="lying">${[["#6b4a2e",92],["#2f4a3a",104],["#7a2f2a",98]].map(([c, ww]) => `<i style="--c:${c};width:${ww * k}px"></i>`).join("")}</span>`;
@@ -780,6 +780,10 @@ function route() {
     hideReader();
     $("#bookView").classList.add("hidden");
     document.body.style.overflow = "";
+    // 入口（扉のページ）のシリーズ札から来たときは、その段まで動かす
+    if ((m = h.match(/^#sr-(\w+)$/))) {
+      setTimeout(() => { const el = document.getElementById("sr-" + m[1]); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 300);
+    }
   }
 }
 window.addEventListener("hashchange", route);
