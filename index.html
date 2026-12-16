@@ -493,9 +493,9 @@ const BOOKS = [
     meta:"甲州から谷へ ― 街道ものがたり　「はじめに」と全五話", c:"#5f7086", g:"#fbf1dc", w:52, h:244,
     desc:"江戸のころ、甲州から佐久へ荷を運んだ佐久往還。その街道から南相木の谷へ分かれる道に、一本の石の道しるべが立っていました。馬方、石工、峠の茶屋の女主人、薬売り。道しるべの前を行き来した人びとの、史実をもとにした創作の物語です。",
     stories:[["第一話","鈴の音"],["第二話","石に刻む"],["第三話","峠の茶屋"],["第四話","背負い荷"],["第五話","道はつづく"]] },
-  { id:"wari", sr:"tani", repo:"roudoku_tanino_waritukejyo", title:"谷の割付状", maki:true, spine:["谷の割付状","天保の名主ものがたり"],
+  { id:"wari", sr:"tani", repo:"roudoku_tanino_waritukejyo", title:"谷の割付状", spine:["谷の割付状","天保の名主ものがたり"],
     imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_tanino_waritukejyo/images/cover_1.jpg",
-    hint:"「はじめに」と第一話から始まり、巻の終わりの「次の巻へ」で五の巻まで続けて読めます。",
+    hint:"「はじめに」から第五話まで、続けて読む・聞くことができます。目次の話を押すと、その話から始まります。",
     meta:"天保の名主ものがたり　「はじめに」と全五話", c:"#b5652a", g:"#fbecd2", w:52, h:244,
     desc:"江戸時代、幕府の天領だった南相木の谷。毎年秋になると、代官所から年貢の割付状が届きました。冷たい夏と凶作がおそった天保の年、名主の清兵衛と村人たちが支えあって冬を越す、史実をもとにした創作の物語です。",
     stories:[["第一話","割付状の届く日"],["第二話","冷たい夏"],["第三話","御影への道"],["第四話","峠をこえる炭"],["第五話","廻り舞台"]] },
@@ -566,7 +566,7 @@ const KAN = ["一","二","三","四","五","六","七","八","九","十","十一
 const SERIES = [["tani","谷シリーズ"],["jou","常源寺ものがたりシリーズ"],["furu","ふるさとシリーズ"]];
 const SER_NAME = Object.fromEntries(SERIES);
 const noInSeries = b => BOOKS.filter(x => x.sr === b.sr).indexOf(b);
-const label = b => b.sr ? `${SER_NAME[b.sr]}　第${KAN[noInSeries(b)]}話` : `朗読帖　第${KAN[BOOKS.indexOf(b)]}冊`;
+const label = b => b.sr ? `${SER_NAME[b.sr]}　第${KAN[noInSeries(b)]}巻` : `朗読帖　第${KAN[BOOKS.indexOf(b)]}冊`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urlOf = b => "https://" + OWNER + ".github.io/" + b.repo + "/" + (b.page && b.page !== "index.html" ? b.page : "");
@@ -639,7 +639,7 @@ function renderShelf() {
 renderShelf();
 let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderShelf, 200); });
 
-$(".toc").innerHTML = SERIES.map(([sr, name]) => `<h3>${esc(name)}</h3><ol>${BOOKS.filter(b => b.sr === sr).map(b => `<li><button data-book="${b.id}"><span class="k">第${KAN[noInSeries(b)]}話</span><span class="dot" style="--c:${b.c}"></span><span>${esc(b.title)}</span><span class="arrow">›</span></button></li>`).join("")}</ol>`).join("");
+$(".toc").innerHTML = SERIES.map(([sr, name]) => `<h3>${esc(name)}</h3><ol>${BOOKS.filter(b => b.sr === sr).map(b => `<li><button data-book="${b.id}"><span class="k">第${KAN[noInSeries(b)]}巻</span><span class="dot" style="--c:${b.c}"></span><span>${esc(b.title)}</span><span class="arrow">›</span></button></li>`).join("")}</ol>`).join("");
 
 /* ---------- 本を取り出す ---------- */
 let busy = false;
