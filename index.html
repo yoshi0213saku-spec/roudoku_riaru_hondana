@@ -560,10 +560,20 @@ const BOOKS = [
     meta:"「はじめに」と全五話", c:"#5d6290", g:"#f6ecd6", w:52, h:244,
     desc:"こぶしの花、八十八夜の霜、月の満ち欠け。昔の人が畑で語りついだ言い伝えを、ばあちゃんと孫の物語にした五話。",
     stories:[["第一話","こぶしの花が咲いたら種をまけ"],["第二話","八十八夜の別れ霜"],["第三話","種は三粒まけ"],["第四話","月の満ち欠けと種まき"],["第五話","土は手のひらで知る"]] },
+  { id:"ao", sr:"kazoku", repo:"roudoku_ao_mukaeni", title:"青を迎えに", spine:["青を迎えに"],
+    imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_ao_mukaeni/images/cover.png",
+    meta:"「はじめに」と全五話", c:"#1f3b6b", g:"#f6eedb", w:52, h:244,
+    desc:"大正のころ、信州の山あいの小さな集落。夏の夜、十の梢と五つの正則は、畑に置き忘れてきた馬の「青」を迎えに、真っ暗な山道を歩きだします。作者の父の幼い日をもとにした、姉と弟と一頭の馬の物語です。原作　佐藤 登 著『虚偽性に哭くもの』。",
+    stories:[["第一話","小さな腰掛"],["第二話","青がいない"],["第三話","闇の道"],["第四話","ふ、ふ、ふ"],["第五話","父の提灯"]] },
+  { id:"drop", sr:"kazoku", repo:"roudoku_drop_no_kan", title:"ドロップの缶", spine:["ドロップの缶"],
+    imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_drop_no_kan/images/cover.png",
+    meta:"「はじめに」と全五話", c:"#a9523c", g:"#fbecd2", w:52, h:244,
+    desc:"姉の梢は嫁ぎ、弟の正則は奉公へ、そして満州、ラバウルへ。便りの絶えた弟を待つ姉の手もとには、満州から届いたドロップの缶がひとつありました。『青を迎えに』の姉と弟の、その後の物語です。原作　佐藤 登 著『虚偽性に哭くもの』。",
+    stories:[["第一話","寒天問屋の帳場"],["第二話","欅のタンス"],["第三話","川で洗った顔"],["第四話","ドロップの缶"],["第五話","帰ってきた夏"]] },
 ];
 const KAN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 /* シリーズ（棚の段と番号はシリーズごと） */
-const SERIES = [["tani","谷シリーズ"],["jou","常源寺ものがたりシリーズ"],["furu","ふるさとシリーズ"]];
+const SERIES = [["tani","谷シリーズ"],["jou","常源寺ものがたりシリーズ"],["furu","ふるさとシリーズ"],["kazoku","家族の物語"]];
 const SER_NAME = Object.fromEntries(SERIES);
 const noInSeries = b => BOOKS.filter(x => x.sr === b.sr).indexOf(b);
 const label = b => b.sr ? `${SER_NAME[b.sr]}　第${KAN[noInSeries(b)]}巻` : `朗読帖　第${KAN[BOOKS.indexOf(b)]}冊`;
@@ -680,7 +690,7 @@ try {
   }
 } catch (e) {}
 
-const RB = new Set(["roudoku","rekishi","hitobito","tane","kotoba","kane","ichibee","tomoshibi","hotoke","ishi","kiteki","tani1","tani2","tani3","wari","manabi","michi","tatsu"]);  // 右綴じにする本（いまは全冊）
+const RB = new Set(["roudoku","rekishi","hitobito","tane","kotoba","kane","ichibee","tomoshibi","hotoke","ishi","kiteki","tani1","tani2","tani3","wari","manabi","michi","tatsu","ao","drop"]);  // 右綴じにする本（いまは全冊）
 function showBook(b) {
   const i = BOOKS.indexOf(b);
   const t = b.spine.length > 1 ? `${esc(b.spine[0])}<small>${esc(b.spine[1])}</small>` : esc(b.title);
