@@ -570,6 +570,11 @@ const BOOKS = [
     meta:"「はじめに」と全五話", c:"#a9523c", g:"#fbecd2", w:52, h:244,
     desc:"姉の梢は嫁ぎ、弟の正則は奉公へ、そして満州、ラバウルへ。便りの絶えた弟を待つ姉の手もとには、満州から届いたドロップの缶がひとつありました。『青を迎えに』の姉と弟の、その後の物語です。原作　佐藤 登 著『虚偽性に哭くもの』。",
     stories:[["第一話","寒天問屋の帳場"],["第二話","欅のタンス"],["第三話","川で洗った顔"],["第四話","ドロップの缶"],["第五話","帰ってきた夏"]] },
+  { id:"housenka", sr:"kazoku", repo:"roudoku_housenka_no_niwa", title:"鳳仙花の庭", spine:["鳳仙花の庭"],
+    imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_housenka_no_niwa/images/cover.png",
+    meta:"「はじめに」と全五話", c:"#4f7d45", g:"#fbf3dc", w:52, h:244,
+    desc:"北相木に生まれ、よく働き、苦労を口に出さなかった母、ミネ子。深川の夜勤、自分で紡いだ花嫁の着物、峠の向こうの開墾。食べるものも足りない畑の前に、母は鳳仙花を植えました。『青を迎えに』『ドロップの缶』につづく、作者の母の物語です。もとの本　『春秋の記　中島正則・ミネ子自伝』。",
+    stories:[["第一話","石垣の上"],["第二話","深川の夜"],["第三話","繭の花嫁"],["第四話","煎餅と山羊の乳"],["第五話","鳳仙花の庭"]] },
 ];
 const KAN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 /* シリーズ（棚の段と番号はシリーズごと） */
@@ -690,7 +695,7 @@ try {
   }
 } catch (e) {}
 
-const RB = new Set(["roudoku","rekishi","hitobito","tane","kotoba","kane","ichibee","tomoshibi","hotoke","ishi","kiteki","tani1","tani2","tani3","wari","manabi","michi","tatsu","ao","drop"]);  // 右綴じにする本（いまは全冊）
+const RB = new Set(["roudoku","rekishi","hitobito","tane","kotoba","kane","ichibee","tomoshibi","hotoke","ishi","kiteki","tani1","tani2","tani3","wari","manabi","michi","tatsu","ao","drop","housenka"]);  // 右綴じにする本（いまは全冊）
 function showBook(b) {
   const i = BOOKS.indexOf(b);
   const t = b.spine.length > 1 ? `${esc(b.spine[0])}<small>${esc(b.spine[1])}</small>` : esc(b.title);
