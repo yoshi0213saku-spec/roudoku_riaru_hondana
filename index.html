@@ -210,6 +210,12 @@
   .rd-wait{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#5b4a38;font-family:var(--mincho);font-size:16px;text-align:center;padding:24px;line-height:1.8}
   .rd-wait a{color:#24476b;font-family:var(--gothic);font-weight:700}
   @media (prefers-reduced-motion:reduce){.tome,.rd,.bv{animation:none}.spine{transition:none}}
+  /* シリーズのアドレスで来たとき、その段を大きく見せる */
+  .cabinet.zoom .bay{transition:filter .8s ease}
+  .cabinet.zoom .bay:not(.hot){filter:brightness(.32)}
+  .zoom-out{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;display:none;
+    font-family:var(--mincho);font-size:17px;font-weight:700;letter-spacing:.08em;color:#2b1d10;background:#e6b566;border:0;border-radius:999px;padding:13px 28px;box-shadow:0 6px 18px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
+  .zoom-out.on{display:block}
 </style>
 </head>
 <body>
@@ -582,9 +588,9 @@ const BOOKS = [
     stories:[["第一話", "農協の人"], ["第二話", "トマトの苗"], ["第三話", "横浜の港"], ["第四話", "日影の鉄工所"], ["第五話", "ラバウルの空"]] },
   { id:"tomoru", sr:"kazoku", repo:"roudoku_hi_no_tomoru_ie", title:"灯のともる家", spine:["灯のともる家"],
     imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_hi_no_tomoru_ie/images/cover.png",
-    meta:"「はじめに」と全五話", c:"#b9772f", g:"#fdf1d8", w:52, h:244,
-    desc:"十八で海を渡り、夜学に通い、父の鉄工所を継ぎ、寒い信州にあたたかい家を建てる。祖父の「馬も人も、同じ屋根の下で寝るものだ」という言葉が、孫の仕事になるまで。家族の物語、全五巻の結びです。もとの本　『春秋の記　中島正則・ミネ子自伝』ほか。",
-    stories:[["第一話", "のびるテープ"], ["第二話", "海の向こうの木"], ["第三話", "夜の教室"], ["第四話", "父の鉄工所"], ["第五話", "灯のともる家"]] },
+    meta:"「はじめに」と全六話", c:"#b9772f", g:"#fdf1d8", w:52, h:244,
+    desc:"十八で海を渡り、夜学に通い、父の鉄工所を継ぎ、寒い信州に、地元のからまつであたたかい家を建てる。祖父の「馬も人も、同じ屋根の下で寝るものだ」という言葉が、孫の仕事になるまで。家族の物語、全五巻の結びです。もとの本　『春秋の記　中島正則・ミネ子自伝』ほか。",
+    stories:[["第一話", "のびるテープ"], ["第二話", "海の向こうの木"], ["第三話", "夜の教室"], ["第四話", "父の鉄工所"], ["第五話", "からまつの家"], ["第六話", "灯のともる家"]] },
 ];
 const KAN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 /* シリーズ（棚の段と番号はシリーズごと） */
@@ -689,12 +695,17 @@ document.addEventListener("click", e => {
 function go(h) { if (location.hash !== h) location.hash = h; else route(); }
 function back() {
   if (history.length > 1 && entered) history.back();
-  else { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; } route(); }
+  else { try { history.replaceState(null, "", shelfUrl()); } catch (e) { location.hash = ""; } route(); }
 }
 let entered = false;
+let zoomed = null;                             // 大きく見せているシリーズ
+const zoomBtn = document.createElement("button");
+zoomBtn.className = "zoom-out"; zoomBtn.type = "button"; zoomBtn.textContent = "本棚ぜんたいを見る";
+document.body.appendChild(zoomBtn);
+const shelfUrl = () => location.pathname + location.search + (zoomed ? "#sr-" + zoomed : "");
 /* 本を閉じて、本棚にもどす */
 function toShelf() {
-  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+  try { history.replaceState(null, "", shelfUrl()); } catch (e) { location.hash = ""; }
   route();
 }
 window.__closeReader = toShelf;
@@ -815,14 +826,69 @@ function route() {
     hideReader();
     $("#bookView").classList.add("hidden");
     document.body.style.overflow = "";
-    // 入口（扉のページ）のシリーズ札から来たときは、その段まで動かす
-    if ((m = h.match(/^#sr-(\w+)$/))) {
-      setTimeout(() => { const el = document.getElementById("sr-" + m[1]); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 300);
-    }
+    // シリーズのアドレス（#sr-kazoku など）で来たときは、その段を大きく見せる
+    if ((m = h.match(/^#sr-(\w+)$/)) && SER_NAME[m[1]]) {
+      const sr = m[1], again = zoomed === sr;
+      setTimeout(() => { if (location.hash === "#sr-" + sr) zoomTo(sr, again); }, again ? 0 : 500);
+    } else if (zoomed) zoomOut();
   }
 }
+/* ---------- シリーズの段を大きく見せる（アドレスの最後に #sr-kazoku など） ---------- */
+function zoomTo(sr, instant) {
+  const first = document.getElementById("sr-" + sr), cab = document.querySelector(".cabinet");
+  if (!first || !cab) return;
+  const group = [first];                       // 同じシリーズが二段に続くときは、まとめて見せる
+  for (let n = first.nextElementSibling; n; n = n.nextElementSibling) {
+    if (!n.classList.contains("bay")) continue;
+    if (n.id || !n.querySelector(".spine")) break;
+    group.push(n);
+  }
+  cab.style.transition = "none"; cab.style.transform = "none";
+  document.documentElement.style.overflow = ""; document.body.style.overflow = "";
+  first.scrollIntoView({ block: "center", behavior: "instant" });
+  document.querySelectorAll(".bay.hot").forEach(x => x.classList.remove("hot"));
+  group.forEach(x => x.classList.add("hot"));
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight, c = cab.getBoundingClientRect();
+  let l = 1e9, r = 0;
+  group.forEach(x => x.querySelectorAll(".spine,.bookend").forEach(y => { const q = y.getBoundingClientRect(); l = Math.min(l, q.left); r = Math.max(r, q.right); }));
+  const plate = first.querySelector(".sr-plate");       // 名札が画面の外へ出ないように、一冊目の上へ寄せる
+  document.querySelectorAll(".sr-plate").forEach(p => p.style.left = "");
+  if (plate) plate.style.left = Math.max(plate.offsetLeft, l - first.getBoundingClientRect().left) + "px";
+  const t = first.getBoundingClientRect().top, b = group[group.length - 1].getBoundingClientRect().bottom + 16;
+  const z = Math.max(1, Math.min(2.2, (vw - 28) / (r - l), (vh - 120) / (b - t)));
+  const x = vw / 2 - c.left - ((l + r) / 2 - c.left) * z, y = (vh - 70) / 2 - c.top - ((t + b) / 2 - c.top) * z;
+  cab.style.transformOrigin = "0 0";
+  void cab.offsetWidth;
+  const still = instant || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cab.style.transition = still ? "none" : "transform 1s cubic-bezier(.3,.7,.2,1)";
+  cab.classList.add("zoom");
+  cab.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+  document.body.style.overflow = "hidden"; document.documentElement.style.overflow = "hidden";
+  zoomBtn.classList.add("on");
+  zoomed = sr;
+}
+function zoomOut() {
+  const cab = document.querySelector(".cabinet");
+  zoomed = null; zoomBtn.classList.remove("on");
+  document.documentElement.style.overflow = "";
+  if (cab) { cab.classList.remove("zoom"); cab.style.transform = ""; }
+  document.querySelectorAll(".sr-plate").forEach(p => p.style.left = "");
+}
+zoomBtn.addEventListener("click", () => {
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; }
+  route();
+});
+window.addEventListener("resize", () => { if (zoomed) setTimeout(() => { if (zoomed) zoomTo(zoomed, true); }, 260); });
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && location.hash) back(); });
+/* 朗読帖のページの「本棚にもどす」で来たときは、その本のシリーズの段を大きく見せる */
+if (!location.hash) {
+  try {
+    const u = new URL(document.referrer);
+    const from = u.origin === location.origin && BOOKS.find(b => b.repo === u.pathname.split("/")[1]);
+    if (from && from.sr && window.parent === window) history.replaceState(null, "", location.pathname + location.search + "#sr-" + from.sr);
+  } catch (e) {}
+}
 route();
 })();
 </script>
