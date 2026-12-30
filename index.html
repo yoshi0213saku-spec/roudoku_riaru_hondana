@@ -198,6 +198,10 @@
   .contents button{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 2px;background:none;border:0;text-align:left;color:inherit;font-family:var(--mincho);font-size:17px;font-weight:700}
   .contents .n{flex:none;min-width:4em;font-family:var(--gothic);font-size:12.5px;color:#7a5a36;font-weight:500}
   .contents .go{margin-left:auto;color:#a06a2c;font-size:18px}
+  .contents .songbox{border-top:3px double #a08a5c;margin-top:4px;padding:16px 0 14px;text-align:center}
+  .contents .songbox .st{font-family:var(--mincho);font-size:17px;font-weight:700;margin-bottom:10px}
+  .contents .songbox .on{font-family:"Segoe UI Symbol","Hiragino Sans","Noto Sans JP",sans-serif;font-size:34px;line-height:1;color:#a06a2c;vertical-align:-4px;margin-right:8px}
+  .contents .songbox .songbtn{display:inline-block;width:auto;min-height:52px;padding:10px 34px;border-radius:30px;background:linear-gradient(180deg,#e2b264,#c98d3e);color:#2a1d10;font-size:18px;letter-spacing:.08em;box-shadow:0 3px 10px rgba(60,40,20,.35)}
 
   /* ===== 読む・聞く（朗読帖のページ） ===== */
   .rd{position:fixed;inset:0;z-index:40;background:#f6eedc;display:flex;flex-direction:column;animation:openbook .45s ease both}
@@ -588,9 +592,9 @@ const BOOKS = [
     stories:[["第一話", "農協の人"], ["第二話", "トマトの苗"], ["第三話", "横浜の港"], ["第四話", "日影の鉄工所"], ["第五話", "ラバウルの空"]] },
   { id:"tomoru", sr:"kazoku", repo:"roudoku_hi_no_tomoru_ie", title:"灯のともる家", spine:["灯のともる家"],
     imgUrl:"https://yoshi0213saku-spec.github.io/roudoku_hi_no_tomoru_ie/images/cover.png",
-    meta:"「はじめに」と全六話", c:"#b9772f", g:"#fdf1d8", w:52, h:244,
+    meta:"「はじめに」と全六話、結びの歌", c:"#b9772f", g:"#fdf1d8", w:52, h:244,
     desc:"十八で海を渡り、夜学に通い、父の鉄工所を継ぎ、寒い信州に、地元のからまつであたたかい家を建てる。祖父の「馬も人も、同じ屋根の下で寝るものだ」という言葉が、孫の仕事になるまで。家族の物語、全五巻の結びです。もとの本　『春秋の記　中島正則・ミネ子自伝』ほか。",
-    stories:[["第一話", "のびるテープ"], ["第二話", "海の向こうの木"], ["第三話", "夜の教室"], ["第四話", "父の鉄工所"], ["第五話", "からまつの家"], ["第六話", "灯のともる家"]] },
+    stories:[["第一話", "のびるテープ"], ["第二話", "海の向こうの木"], ["第三話", "夜の教室"], ["第四話", "父の鉄工所"], ["第五話", "からまつの家"], ["第六話", "灯のともる家"]], song:"おかえりの灯" },
 ];
 const KAN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
 /* シリーズ（棚の段と番号はシリーズごと） */
@@ -738,7 +742,7 @@ function showBook(b) {
     <div class="contents"><h3>目　次</h3><ol>
       ${b.noIntro ? "" : `<li><button data-act="read" data-ep="0"><span class="n">序</span>${esc(b.intro || "はじめに")}<span class="go">›</span></button></li>`}
       ${b.stories.map(([n, s], k) => `<li><button data-act="read" data-ep="${k + 1}"><span class="n">${esc(n)}</span>${esc(s)}<span class="go">›</span></button></li>`).join("")}
-    </ol></div>`;
+    </ol>${b.song ? `<div class="songbox"><div class="st"><span class="on" aria-hidden="true">♪</span>結びの歌　${esc(b.song)}</div><button class="songbtn" data-act="read" data-ep="${b.stories.length + 1}">▶ この歌を聴く</button></div>` : ""}</div>`;
   $("#bookView").classList.remove("hidden");
   $("#bvScroll").scrollTop = 0;
   document.body.style.overflow = "hidden";
@@ -777,6 +781,9 @@ function showReader(b, ep) {
     f.style.opacity = 1; $("#rdWait").style.display = "none";
     fixBackLinks(f);
     setTimeout(() => fixBackLinks(f), 600);
+    if (b.song && ep === b.stories.length + 1) setTimeout(() => {  // 「この歌を聴く」から来たときは、そのまま歌を流す
+      try { if (f.getAttribute("src") === u) f.contentWindow.load(ep, true); } catch (e) {}
+    }, 500);
   };
   $("#reader").classList.remove("hidden");
   document.body.style.overflow = "hidden";
